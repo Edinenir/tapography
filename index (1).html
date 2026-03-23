@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Самоиздатель — Студия избранной печати</title>
+  
+  <!-- Шрифты: Playfair Display (serif) для заголовков, Inter для текста -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Цветовая палитра "премиум" */
+      --bg-primary: #0a0a0c;
+      --bg-secondary: #141418;
+      --bg-card: #1a1a20;
+      --text-primary: #f5f5f7;
+      --text-secondary: #b8b8c3;
+      --accent-gold: #c9a961;
+      --accent-gold-hover: #e0c080;
+      --border-color: #2a2a35;
+      --shadow: 0 10px 40px rgba(0,0,0,0.4);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ===== ГЛОБАЛЬНЫЕ АНИМАЦИИ ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(201,169,97,0.3);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(201,169,97,0.6);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes textReveal {
+      0% {
+        clip-path: inset(0 100% 0 0);
+      }
+      100% {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% {
+        border-color: var(--border-color);
+      }
+      50% {
+        border-color: var(--accent-gold);
+      }
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===== ПАРТИКЛЫ НА ФОНЕ ===== */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat 15s infinite linear;
+    }
+
+    .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 20s; }
+    .particle:nth-child(2) { left: 20%; animation-delay: 2s; animation-duration: 25s; }
+    .particle:nth-child(3) { left: 30%; animation-delay: 4s; animation-duration: 18s; }
+    .particle:nth-child(4) { left: 40%; animation-delay: 1s; animation-duration: 22s; }
+    .particle:nth-child(5) { left: 50%; animation-delay: 3s; animation-duration: 28s; }
+    .particle:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 19s; }
+    .particle:nth-child(7) { left: 70%; animation-delay: 2s; animation-duration: 24s; }
+    .particle:nth-child(8) { left: 80%; animation-delay: 4s; animation-duration: 21s; }
+    .particle:nth-child(9) { left: 90%; animation-delay: 1s; animation-duration: 26s; }
+
+    /* Типографика */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 0;
+      position: relative;
+      background: 
+        radial-gradient(ellipse at top, rgba(201,169,97,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at bottom right, rgba(201,169,97,0.05) 0%, transparent 50%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+      animation: borderGlow 3s infinite;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .hero-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      font-weight: 500;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .hero-subtitle::before,
+    .hero-subtitle::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent-gold);
+      opacity: 0.6;
+      animation: shimmer 2s infinite linear;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      background-size: 200% 100%;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 24px;
+      color: var(--text-primary);
+      animation: fadeInUp 1s ease-out 0.3s both;
+      position: relative;
+    }
+
+    .hero-title span {
+      color: var(--accent-gold);
+      font-style: italic;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title span::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      animation: shimmer 3s infinite linear;
+      background-size: 200% 100%;
+    }
+
+    .hero-text {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 42px;
+      background: var(--accent-gold);
+      color: var(--bg-primary);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      animation: fadeInUp 1s ease-out 0.9s both, glow 3s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      background: var(--accent-gold-hover);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(201,169,97,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-gold);
+      color: var(--bg-primary);
+    }
+
+    /* ===== SERVICES SECTION ===== */
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      animation: shimmer 3s infinite linear;
+      background-size: 200% 100%;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(201,169,97,0.1) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+      border-radius: 50%;
+    }
+
+    .service-card:hover::after {
+      width: 400px;
+      height: 400px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--accent-gold);
+      box-shadow: 0 20px 50px rgba(201,169,97,0.2);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .service-card:hover h3 {
+      color: var(--accent-gold);
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .service-price {
+      display: block;
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 16px 0;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .service-tagline {
+      font-style: italic;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .service-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-bottom: 16px;
+      background: #222;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-image {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    /* ===== WHY US SECTION ===== */
+    .why-us {
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .why-us::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(201,169,97,0.03) 0%, transparent 70%);
+      animation: pulse 4s infinite;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--accent-gold);
+      border-radius: 50%;
+      color: var(--accent-gold);
+      font-size: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      transition: var(--transition);
+      animation: float 3s infinite ease-in-out;
+    }
+
+    .feature-item:nth-child(2) .feature-icon {
+      animation-delay: 0.5s;
+    }
+
+    .feature-item:nth-child(3) .feature-icon {
+      animation-delay: 1s;
+    }
+
+    .feature-item:hover .feature-icon {
+      background: var(--accent-gold);
+      color: var(--bg-primary);
+      transform: scale(1.1) rotate(360deg);
+      box-shadow: 0 0 30px rgba(201,169,97,0.5);
+    }
+
+    .feature-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-item p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ===== PROMO SECTION ===== */
+    .promo {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      padding: 72px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(201,169,97,0.1), transparent);
+      animation: gradientShift 10s infinite linear;
+    }
+
+    .promo-title {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .promo-text {
+      max-width: 600px;
+      margin: 0 auto 32px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      position: relative;
+    }
+
+    .promo-highlight {
+      color: var(--accent-gold);
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .promo-highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .promo-highlight:hover::after {
+      width: 100%;
+    }
+
+    .promo-date {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      opacity: 0.8;
+      position: relative;
+    }
+
+    .promo-image {
+      max-width: 400px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .promo-image:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 50px rgba(201,169,97,0.3);
+    }
+
+    /* ===== REVIEWS SECTION ===== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 32px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .review-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--accent-gold);
+      opacity: 0.2;
+      line-height: 1;
+      transition: var(--transition);
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 15px 40px rgba(201,169,97,0.15);
+    }
+
+    .review-card:hover::before {
+      opacity: 0.4;
+      transform: scale(1.1);
+    }
+
+    .review-text {
+      font-style: italic;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      font-size: 1.05rem;
+    }
+
+    .review-author {
+      color: var(--accent-gold);
+      font-weight: 500;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .review-role {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .review-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 2px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .review-card:hover .review-avatar {
+      border-color: var(--accent-gold);
+      transform: scale(1.1);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 64px 0 32px;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      animation: shimmer 3s infinite linear;
+      background-size: 200% 100%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .footer-brand p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-contact h4 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .footer-contact p {
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .footer-social a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      transition: var(--transition);
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-social a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--accent-gold);
+      transition: 0.3s;
+      z-index: -1;
+    }
+
+    .footer-social a:hover::before {
+      left: 0;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--accent-gold);
+      color: var(--bg-primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .footer-bottom span {
+      color: var(--accent-gold);
+    }
+
+    /* ===== АДАПТИВНОСТЬ ===== */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 60px 0;
+      }
+      
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      
+      .section {
+        padding: 72px 0;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .service-card,
+      .review-card {
+        padding: 24px 20px;
+      }
+    }
+
+    /* ===== АНИМАЦИИ ПРИ СКРОЛЛЕ ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ===== ИНДИКАТОР ПРОГРЕССА СКРОЛЛА ===== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-gold), #e0c080);
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s ease;
+      box-shadow: 0 0 10px rgba(201,169,97,0.5);
+    }
+
+    /* ===== КУРСОР С ЭФФЕКТОМ ===== */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(201,169,97,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+    }
+
+    @media (hover: none) {
+      .cursor-glow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ПАРТИКЛЫ НА ФОНЕ -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- ИНДИКАТОР ПРОГРЕССА -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- КУРСОР С ЭФФЕКТОМ -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-subtitle">Гольяново • рядом с метро Щёлковская</div>
+      <h1 class="hero-title serif">Печать, достойная <span>вашего уровня</span>.</h1>
+      <p class="hero-text">
+        Для тех, кто не терпит посредственности. Мы не печатаем для всех. 
+        Мы создаём для избранных. Каждый лист, каждое тиснение, каждая капля цвета — 
+        результат осознанного выбора. Здесь время не тратят, а инвестируют в безупречность.
+      </p>
+      <a href="#order" class="btn">Заказать сейчас</a>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header scale-in">
+        <h2 class="section-title serif">Наши услуги</h2>
+      </div>
+      
+      <div class="services-grid">
+        <!-- Card 1: ВКР и дипломы -->
+        <div class="service-card fade-in">
+          <img src="https://github.com/Edinenir/images/blob/main/image%20(10)%20—%20копия%20—%20копия.jpg?raw=true" alt="ВКР и дипломы" class="service-image">
+          <h3 class="serif">ВКР и дипломы</h3>
+          <p>Настоящий кожаный переплёт. Титульный лист с глубокой печатью. Бумага 250 г/м² ручного отбора.</p>
+          <span class="service-price">От 450 ₽ за полный комплект</span>
+          <p class="service-tagline">Для тех, кто защищает не просто диплом, а свою репутацию.</p>
+        </div>
+
+        <!-- Card 2: Визитки -->
+        <div class="service-card fade-in">
+          <img src="https://github.com/Edinenir/images/blob/main/2.jpg?raw=true" alt="Визитки" class="service-image">
+          <h3 class="serif">Визитки ручной работы</h3>
+          <p>Тактильная фактура, золотое или слепое тиснение, бумага 300–350 г/м².</p>
+          <span class="service-price">От 950 ₽ за 100 экземпляров</span>
+          <p class="service-tagline">Визитка — это первое впечатление. Мы делаем так, чтобы оно было последним.</p>
+        </div>
+
+        <!-- Card 3: Фотопечать -->
+        <div class="service-card fade-in">
+          <img src="https://github.com/Edinenir/images/blob/main/image%20(4)%20—%20копия.jpg?raw=true" alt="Фотопечать" class="service-image">
+          <h3 class="serif">Фотопечать премиум</h3>
+          <p>Без полей. Глубина цвета 4800 dpi. Глянцевая и матовая бумага музейного уровня.</p>
+          <span class="service-price">10×15 — от 6 ₽, A4 — от 25 ₽</span>
+          <p class="service-tagline">Ваши воспоминания заслуживают печати, которая не выцветает со временем.</p>
+        </div>
+
+        <!-- Card 4: Наклейки -->
+        <div class="service-card fade-in">
+          <img src="https://github.com/Edinenir/images/blob/main/image%20(5)%20—%20копия.jpg?raw=true" alt="Наклейки" class="service-image">
+          <h3 class="serif">Наклейки и этикетки</h3>
+          <p>На самоклеящейся бумаге премиум-класса. Водостойкость, идеальная резка, персонализация.</p>
+          <span class="service-price">Лист A4 — от 30 ₽</span>
+          <p class="service-tagline">Для тех, кто упаковывает не товар, а статус.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US SECTION -->
+  <section class="section why-us">
+    <div class="container">
+      <div class="section-header scale-in">
+        <h2 class="section-title serif">Почему выбирают Самоиздатель</h2>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-item fade-in-left">
+          <div class="feature-icon">⚡</div>
+          <h3 class="serif">Скорость 15–60 минут</h3>
+          <p>Мы не заставляем ждать. Пока другие типографии «в очереди», ваш заказ уже готов. Потому что время — это тоже роскошь.</p>
+        </div>
+        
+        <div class="feature-item fade-in">
+          <div class="feature-icon">✦</div>
+          <h3 class="serif">Бумага ручного отбора</h3>
+          <p>Только те сорта, которые ощущаются пальцами. Никаких «стандартных» листов из супермаркета. Мы выбираем бумагу так же тщательно, как вы выбираете вино.</p>
+        </div>
+        
+        <div class="feature-item fade-in-right">
+          <div class="feature-icon">✓</div>
+          <h3 class="serif">Без компромиссов</h3>
+          <p>Ни одного заказа «на авось». Если результат не идеален — мы перепечатаем. Бесплатно. Потому что посредственность здесь не живёт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO SECTION -->
+  <section class="promo">
+    <div class="container">
+      <img src="https://github.com/Edinenir/images/blob/main/image%20(6).jpg?raw=true" alt="Акция" class="promo-image scale-in">
+      <h2 class="promo-title serif fade-in">Специальное предложение для первых клиентов</h2>
+      <p class="promo-text fade-in">
+        <span class="promo-highlight">30 % скидка</span> на первый заказ + бонус за отзыв.<br>
+        Оставьте честный отзыв — и получите <span class="promo-highlight">50 % на следующий заказ</span> или 20 премиум-фотографий в подарок.
+      </p>
+      <span class="promo-date fade-in">Акция действует до 31 марта 2026. Только для тех, кто ценит искренность.</span>
+      <br><br>
+      <a href="#order" class="btn fade-in">Получить скидку</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header scale-in">
+        <h2 class="section-title serif">Отзывы</h2>
+      </div>
+      
+      <div class="reviews-grid">
+        <div class="review-card fade-in-left">
+          <img src="https://github.com/Edinenir/images/blob/main/image.jpg?raw=true" alt="Отзыв 1" class="review-avatar">
+          <p class="review-text">Заказывала ВКР. Качество переплёта и печати — как в европейской галерее. Студенты МГУ, берите на заметку.</p>
+          <span class="review-author">— Анна В.</span>
+          <span class="review-role">магистр ВШЭ</span>
+        </div>
+        
+        <div class="review-card fade-in">
+          <img src="https://github.com/Edinenir/images/blob/main/1.jpg?raw=true" alt="Отзыв 2" class="review-avatar">
+          <p class="review-text">Визитки получились именно такими, какими я их представлял в голове. Тактильные, статусные. Клиенты теперь спрашивают, где я их делал.</p>
+          <span class="review-author">— Дмитрий Л.</span>
+          <span class="review-role">владелец кафе в Гольяново</span>
+        </div>
+        
+        <div class="review-card fade-in-right">
+          <img src="https://github.com/Edinenir/images/blob/main/image%20(10)%20—%20копия%20—%20копия.jpg?raw=true" alt="Отзыв 3" class="review-avatar">
+          <p class="review-text">Фото на матовой бумаге выглядят как музейные отпечатки. Доставка в тот же день. Это уровень, к которому привыкаешь сразу.</p>
+          <span class="review-author">— Екатерина М.</span>
+          <span class="review-role">фрилансер-фотограф</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand fade-in-left">
+          <h3 class="serif">Самоиздатель</h3>
+          <p>Студия избранной печати • Москва</p>
+        </div>
+        
+        <div class="footer-contact fade-in-right">
+          <h4>Контакты</h4>
+          <p>Гольяново, рядом с метро Щёлковская</p>
+          <p>Самовывоз или доставка по району (+100 ₽)</p>
+          <div class="footer-social">
+            <a href="#" target="_blank">Telegram</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        © 2026 <span>Самоиздатель</span>. Все права защищены.<br>
+        <em style="opacity:0.7">Для тех, кто понимает.</em>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТЫ ДЛЯ АНИМАЦИЙ -->
+  <script>
+    // ===== ИНДИКАТОР ПРОГРЕССА СКРОЛЛА =====
+    const scrollProgress = document.getElementById('scrollProgress');
+    
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.pageYOffset;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      scrollProgress.style.width = scrollPercent + '%';
+    });
+
+    // ===== КУРСОР С ЭФФЕКТОМ =====
+    const cursorGlow = document.getElementById('cursorGlow');
+    
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    // ===== АНИМАЦИЯ ПРИ СКРОЛЛЕ =====
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .scale-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ===== ПЛАВНЫЙ СКРОЛЛ ДЛЯ ЯКОРНЫХ ССЫЛОК =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ===== ЭФФЕКТ ПАРАЛАКСА ДЛЯ HERO =====
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) {
+        heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+        heroContent.style.opacity = 1 - (scrolled / 700);
+      }
+    });
+
+    // ===== ДОПОЛНИТЕЛЬНЫЕ ЭФФЕКТЫ ПРИ НАВЕДЕНИИ =====
+    document.querySelectorAll('.service-card, .review-card, .feature-item').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.zIndex = '10';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.zIndex = '1';
+      });
+    });
+
+    // ===== АНИМАЦИЯ ЗАГРУЗКИ СТРАНИЦЫ =====
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 0.5s ease';
+      
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
+
